@@ -12,6 +12,8 @@
   <a href="https://npmjs.com/package/etiket"><img src="https://img.shields.io/npm/dm/etiket?style=flat&colorA=18181B&colorB=F0DB4F" alt="npm downloads"></a>
   <a href="https://bundlephobia.com/result?p=etiket"><img src="https://img.shields.io/bundlephobia/minzip/etiket?style=flat&colorA=18181B&colorB=F0DB4F" alt="bundle size"></a>
   <a href="https://github.com/productdevbook/etiket/blob/main/LICENSE"><img src="https://img.shields.io/github/license/productdevbook/etiket?style=flat&colorA=18181B&colorB=F0DB4F" alt="license"></a>
+  <br><br>
+  <a href="https://namespace.so/github-actions/?utm_source=oss&utm_campaign=productdevbook_etiket"><img alt="CI powered by Namespace" src="https://namespace.so/oss/badge.svg" height="28" /></a>
 </p>
 
 > [!IMPORTANT]
@@ -772,5 +774,3 @@ bun run build          # Build for production
 ## License
 
 Published under the [MIT](https://github.com/productdevbook/etiket/blob/main/LICENSE) license.
-
-<a href="https://namespace.so/github-actions/?utm_source=oss&utm_campaign=productdevbook_etiket"><img alt="CI powered by Namespace" src="https://namespace.so/oss/badge.svg" height="28" /></a>
