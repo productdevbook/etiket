@@ -772,3 +772,5 @@ bun run build          # Build for production
 ## License
 
 Published under the [MIT](https://github.com/productdevbook/etiket/blob/main/LICENSE) license.
+
+<a href="https://namespace.so/github-actions/?utm_source=oss&utm_campaign=productdevbook_etiket"><img alt="CI powered by Namespace" src="https://namespace.so/oss/badge.svg" height="28" /></a>
