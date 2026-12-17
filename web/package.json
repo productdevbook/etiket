@@ -9,17 +9,17 @@
     "typecheck": "hamur typecheck"
   },
   "dependencies": {
-    "@hamur/adapter-html": "0.3.1",
-    "@hamur/content": "0.3.1",
-    "@hamur/icon": "0.3.1",
-    "@hamur/seo": "0.3.1",
+    "@hamur/adapter-html": "0.3.2",
+    "@hamur/content": "0.3.2",
+    "@hamur/icon": "0.3.2",
+    "@hamur/seo": "0.3.2",
     "@hamur/ui-web": "0.6.0",
-    "hamur": "0.3.1"
+    "hamur": "0.3.2"
   },
   "devDependencies": {
     "@fontsource-variable/inter": "5.3.2",
-    "@hamur/fonts": "0.3.1",
-    "@hamur/tailwind": "0.3.1",
+    "@hamur/fonts": "0.3.2",
+    "@hamur/tailwind": "0.3.2",
     "@tailwindcss/node": "4.3.5",
     "@tailwindcss/oxide": "4.3.5",
     "@types/bun": "^1.4.5",

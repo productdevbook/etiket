@@ -5,16 +5,11 @@ import { Search } from "../components/search.ts"
 import { loadSections } from "../lib/docs.ts"
 import site from "../scripts/site.ts?script"
 import "../styles/main.css"
-import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
 
 const REPO = "https://github.com/productdevbook/etiket"
 
 export default function DefaultLayout({ route, children }: HtmlProps): string {
-  // @hamur/fonts finds no preload when Vercel pins the stylesheet URL with ?dpl=.
-  useHead({
-    script: [site],
-    link: [{ rel: "preload", as: "font", type: "font/woff2", href: inter, crossorigin: "" }],
-  })
+  useHead({ script: [site] })
   const { data } = useAsyncData("docs-sections", loadSections)
   const tab = (to: string, label: string, current: boolean) =>
     Link({
