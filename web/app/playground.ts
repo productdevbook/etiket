@@ -52,9 +52,9 @@ import {
   gs1datamatrixPNG,
   pdf417PNG,
   aztecPNG,
-} from "etiket"
+} from "../../src/index.ts"
 
-import type { GradientOptions, LogoOptions } from "etiket"
+import type { GradientOptions, LogoOptions } from "../../src/index.ts"
 
 // ── Constants ──
 
@@ -167,7 +167,7 @@ function downloadSVG(svg: string, name: string) {
 }
 
 function downloadPNG(data: Uint8Array, name: string) {
-  const blob = new Blob([data], { type: "image/png" })
+  const blob = new Blob([data as BlobPart], { type: "image/png" })
   const a = document.createElement("a")
   a.href = URL.createObjectURL(blob)
   a.download = `${name}.png`
@@ -242,7 +242,7 @@ function setupPreviewToggles() {
 
 function renderPNGPreview(target: string, pngData: Uint8Array) {
   const el = $(`${target}-output-png`)
-  const blob = new Blob([pngData], { type: "image/png" })
+  const blob = new Blob([pngData as BlobPart], { type: "image/png" })
   const url = URL.createObjectURL(blob)
   el.innerHTML = `<img src="${url}" alt="PNG preview" style="max-width:100%;image-rendering:pixelated" />`
 }
@@ -251,7 +251,7 @@ function renderPNGPreviewFromSVG(target: string, svg: string) {
   svgToPNG(svg)
     .then((png) => {
       const el = $(`${target}-output-png`)
-      const blob = new Blob([png], { type: "image/png" })
+      const blob = new Blob([png as BlobPart], { type: "image/png" })
       const url = URL.createObjectURL(blob)
       el.innerHTML = `<img src="${url}" alt="PNG preview" style="max-width:100%" />`
     })
@@ -1134,7 +1134,7 @@ function setupHelpers() {
 
 // ── Init ──
 
-export function setupApp() {
+export default function playground() {
   setupTabs()
   setupPreviewToggles()
   setupBarcode()
