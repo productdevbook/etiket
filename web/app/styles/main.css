@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --canvas: #ffffff;
+  --band: #f8f9fa;
+  --line: #e6e8eb;
+  --line-strong: #d0d5da;
+  --ink: #3d434b;
+  --heading: #1f2328;
+  --muted: #656c76;
+  --brand: #c2410c;
+  --brand-hover: #9a3412;
+  --brand-ink: #ffffff;
+  --mark: #f97316;
+  --danger: #b42318;
+  --danger-band: #fef3f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #111315;
+    --band: #191c1f;
+    --line: #2a2e33;
+    --line-strong: #414750;
+    --ink: #c5cad1;
+    --heading: #f0f2f4;
+    --muted: #969da7;
+    --brand: #fb923c;
+    --brand-hover: #fdba74;
+    --brand-ink: #1c1008;
+    --mark: #f97316;
+    --danger: #fda29b;
+    --danger-band: #2d1614;
+  }
+}
+
+@theme inline {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --color-canvas: var(--canvas);
+  --color-band: var(--band);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-mark: var(--mark);
+  --color-danger: var(--danger);
+  --color-danger-band: var(--danger-band);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-sm text-ink antialiased;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  hamur-select-portal:not(:defined),
+  hamur-color-picker-portal:not(:defined),
+  hamur-spotlight-portal:not(:defined) {
+    display: none;
+  }
+
+  hamur-select-value:not(:defined)::before {
+    content: attr(placeholder);
+  }
+}
+
+@utility control {
+  @apply h-9 w-full min-w-0 rounded-lg border border-line-strong bg-canvas px-3 text-sm text-heading outline-none placeholder:text-muted focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/20;
+}
+
+@utility button {
+  @apply inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-lg border border-line-strong bg-canvas px-3.5 text-sm font-medium whitespace-nowrap text-heading hover:bg-band;
+}
+
+@utility button-primary {
+  @apply border-transparent bg-brand text-brand-ink hover:bg-brand-hover;
+}
+
+@layer components {
+  .prose {
+    @apply text-[15px] leading-7 text-ink;
+
+    h1 {
+      @apply text-3xl font-medium tracking-tight text-heading;
+    }
+    h2 {
+      @apply mt-12 border-b border-line pb-2 text-xl font-medium tracking-tight text-heading;
+    }
+    h3 {
+      @apply mt-8 text-base font-medium text-heading;
+    }
+    h1 a,
+    h2 a,
+    h3 a,
+    h4 a {
+      @apply text-inherit no-underline;
+    }
+    p,
+    ul,
+    ol,
+    blockquote {
+      @apply mt-4;
+    }
+    ul {
+      @apply list-disc pl-5;
+    }
+    ol {
+      @apply list-decimal pl-5;
+    }
+    li {
+      @apply mt-1.5 marker:text-muted;
+    }
+    a {
+      @apply text-brand underline decoration-brand/30 underline-offset-3 hover:decoration-brand;
+    }
+    strong {
+      @apply font-medium text-heading;
+    }
+    blockquote {
+      @apply border-l-2 border-mark pl-4 text-muted;
+    }
+    hr {
+      @apply my-10 border-line;
+    }
+    :not(pre) > code {
+      @apply rounded-md bg-band px-1.5 py-0.5 font-mono text-[0.85em] break-words text-heading;
+    }
+    pre {
+      @apply overflow-x-auto px-4 py-3.5 font-mono text-[13px] leading-6 text-heading;
+    }
+    th {
+      @apply border-b border-line-strong py-2 pr-6 text-left font-medium whitespace-nowrap text-heading;
+    }
+    td {
+      @apply border-b border-line py-2 pr-6 align-top;
+    }
+  }
+}
