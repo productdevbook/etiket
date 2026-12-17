@@ -61,7 +61,7 @@ export function DocsPage(page: Page): string {
   const play = playgroundLink(page.path)
   return `<div class="mx-auto grid w-full max-w-7xl flex-1 items-start gap-x-12 px-4 pb-16 sm:px-6 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_13rem]">
   <details class="mt-4 rounded-lg border border-line lg:hidden"><summary class="cursor-pointer px-4 py-2.5 font-medium text-heading">All pages</summary><nav class="border-t border-line p-4" aria-label="Docs">${nav}</nav></details>
-  <nav class="sticky top-0 max-h-dvh overflow-y-auto py-10 max-lg:hidden" aria-label="Docs">${nav}</nav>
+  <nav class="py-10 max-lg:hidden" aria-label="Docs">${nav}</nav>
   <main class="min-w-0 pt-8 lg:pt-10">
     <article class="prose max-w-3xl">${html}</article>
     <div class="mt-12 max-w-3xl">
@@ -72,6 +72,6 @@ export function DocsPage(page: Page): string {
       <nav class="mt-4 grid gap-3 sm:grid-cols-2" aria-label="Previous and next page">${step(pages[at - 1], "Previous", "")}${step(pages[at + 1], "Next", "sm:text-right")}</nav>
     </div>
   </main>
-  <nav class="sticky top-0 max-h-dvh overflow-y-auto py-10 text-[13px] max-xl:hidden" aria-label="On this page">${contents(html)}</nav>
+  <nav class="py-10 text-[13px] max-xl:hidden" aria-label="On this page">${contents(html)}</nav>
 </div>`
 }

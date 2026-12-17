@@ -81,6 +81,28 @@
   }
 }
 
+hamur-color-picker-value:not(:defined)::before {
+  content: attr(placeholder);
+}
+
+hamur-number-field-decrement:not(:defined),
+hamur-number-field-increment:not(:defined),
+hamur-number-field-control:not(:defined) {
+  display: contents;
+}
+
+hamur-tabs-tab:not(:defined):first-child > button {
+  border-color: var(--mark);
+  color: var(--heading);
+  font-weight: 500;
+}
+
+hamur-segment-group-item:not(:defined):first-child {
+  background: var(--band);
+  color: var(--heading);
+  font-weight: 500;
+}
+
 @utility control {
   @apply h-9 w-full min-w-0 rounded-lg border border-line-strong bg-canvas px-3 text-sm text-heading outline-none placeholder:text-muted focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/20;
 }
