@@ -7,14 +7,6 @@ document.addEventListener("click", (event) => {
   void confirm(copy, copy.dataset.copyText ?? code ?? "")
 })
 
-const menu = document.querySelector("nav.sticky")
-const current = menu?.querySelector<HTMLElement>("[aria-current=page]")
-if (menu && current) {
-  const box = current.getBoundingClientRect()
-  if (box.bottom > menu.getBoundingClientRect().bottom)
-    menu.scrollTop = box.top - menu.getBoundingClientRect().top - menu.clientHeight / 2
-}
-
 const search = document.querySelector<HTMLElement>("#search")
 const trigger = search?.querySelector("button")
 if (search && trigger) {

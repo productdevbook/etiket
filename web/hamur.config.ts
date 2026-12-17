@@ -33,7 +33,17 @@ export default defineConfig(() => ({
       },
     }),
     icon({ customCollections: [{ prefix: "etiket", dir: "app/assets/icons" }] }),
-    fonts({ families: [{ name: "Inter", provider: "npm", weights: ["100 900"] }] }),
+    fonts({
+      families: [
+        {
+          name: "Inter",
+          provider: "npm",
+          weights: ["100 900"],
+          display: "optional",
+          preload: false,
+        },
+      ],
+    }),
     seo({ sitemap: { sources: ["/_sitemap/docs"] }, linkChecker: { failOnError: true } }),
   ],
   site: {

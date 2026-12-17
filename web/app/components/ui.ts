@@ -135,8 +135,8 @@ export function Color(props: FieldProps): string {
     `<span id="${id}-label" class="${LABEL}">${escapeHtml(label)}</span>
 <hamur-color-picker class="mt-1.5 block" data-control="${id}" data-value="${value}" value="${value}" aria-labelledby="${id}-label">
   <hamur-color-picker-trigger><button type="button" class="control flex cursor-pointer items-center gap-2.5 px-2">
-    <hamur-color-swatch class="block size-5 shrink-0 rounded-md bg-(--color) ring-1 ring-black/15 ring-inset dark:ring-white/25"></hamur-color-swatch>
-    <hamur-color-picker-value class="font-mono text-[13px]"></hamur-color-picker-value>
+    <hamur-color-swatch style="--color:${value}" class="block size-5 shrink-0 rounded-md bg-(--color) ring-1 ring-black/15 ring-inset dark:ring-white/25"></hamur-color-swatch>
+    <hamur-color-picker-value class="font-mono text-[13px]" placeholder="${value}"></hamur-color-picker-value>
   </button></hamur-color-picker-trigger>
   <hamur-color-picker-portal><hamur-color-picker-positioner class="z-50" side-offset="4">
     <hamur-color-picker-popup class="${POPUP} w-60 p-3">
