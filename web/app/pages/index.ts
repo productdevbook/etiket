@@ -1,3 +1,4 @@
+import { Icon } from "@hamur/icon/html"
 import { useHead } from "@hamur/adapter-html"
 import { barcode } from "../../../src/index.ts"
 import {
@@ -8,7 +9,6 @@ import {
 } from "../components/controls.ts"
 import { Segments } from "../components/ui.ts"
 import { escapeHtml } from "../lib/html.ts"
-import { ICONS } from "../lib/icons.ts"
 import playground from "../scripts/playground.ts?script"
 
 const TABS: Array<[value: string, label: string, controls: () => string]> = [
@@ -41,7 +41,7 @@ export default function Playground(): string {
       <h1 class="text-2xl font-medium tracking-tight text-heading sm:text-3xl">Make a barcode or QR code</h1>
       <p class="mt-2 max-w-xl text-[15px] text-muted">Every format of the zero-dependency TypeScript library, as SVG or PNG, with the code that draws it.</p>
     </div>
-    <button type="button" class="button font-mono text-[13px] font-normal" data-copy-text="npm install etiket">npm install etiket ${ICONS.copy}</button>
+    <button type="button" class="button font-mono text-[13px] font-normal" data-copy-text="npm install etiket">npm install etiket ${Icon({ name: "etiket:copy", size: 16 })}</button>
   </div>
   <hamur-tabs id="tabs" class="block">
     <hamur-tabs-list class="flex gap-4 overflow-x-auto border-b border-line sm:gap-6 [scrollbar-width:none]" aria-label="Kind of code" activate-on-focus>${tabs}</hamur-tabs-list>
@@ -59,8 +59,8 @@ export default function Playground(): string {
             ],
           })}
           <div class="flex gap-2">
-            <button type="button" class="button" id="copy-svg">${ICONS.copy} <span>Copy <span class="max-sm:hidden">SVG</span></span></button>
-            <button type="button" class="button button-primary" id="download">${ICONS.download} <span>Download <span id="download-kind" class="max-sm:hidden">SVG</span></span></button>
+            <button type="button" class="button" id="copy-svg">${Icon({ name: "etiket:copy", size: 16 })} <span>Copy <span class="max-sm:hidden">SVG</span></span></button>
+            <button type="button" class="button button-primary" id="download">${Icon({ name: "etiket:download", size: 16 })} <span>Download <span id="download-kind" class="max-sm:hidden">SVG</span></span></button>
           </div>
         </div>
         <div class="mt-3 overflow-hidden rounded-xl border border-line">
@@ -70,7 +70,7 @@ export default function Playground(): string {
           <div class="border-t border-line bg-band">
             <div class="flex items-center justify-between gap-3 py-2 pr-2 pl-4">
               <a id="docs-link" href="/barcodes/code128" class="text-[13px] text-muted underline decoration-line-strong underline-offset-3 hover:text-heading">Code 128 docs</a>
-              <button type="button" class="button h-8 border-transparent bg-transparent px-2.5 text-[13px]" id="copy-code">${ICONS.copy} Copy code</button>
+              <button type="button" class="button h-8 border-transparent bg-transparent px-2.5 text-[13px]" id="copy-code">${Icon({ name: "etiket:copy", size: 16 })} Copy code</button>
             </div>
             <pre class="max-h-80 overflow-auto px-4 pb-4 font-mono text-[13px] leading-6 text-heading"><code id="code">${escapeHtml(CODE)}</code></pre>
           </div>

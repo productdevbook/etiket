@@ -11,6 +11,7 @@
   "dependencies": {
     "@hamur/adapter-html": "0.3.1",
     "@hamur/content": "0.3.1",
+    "@hamur/icon": "0.3.1",
     "@hamur/seo": "0.3.1",
     "@hamur/ui-web": "0.6.0",
     "hamur": "0.3.1"

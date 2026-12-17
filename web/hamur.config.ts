@@ -1,15 +1,38 @@
 import content from "@hamur/content"
 import fonts from "@hamur/fonts"
+import icon from "@hamur/icon"
 import seo from "@hamur/seo"
 import tailwind from "@hamur/tailwind"
 import { defineConfig } from "hamur"
-import type {} from "@hamur/seo"
 
 export default defineConfig(() => ({
   framework: "html",
   use: [
     tailwind(),
-    content({ prerender: true }),
+    content({
+      prerender: true,
+      raw: true,
+      search: { collections: ["docs"] },
+      llms: {
+        title: "etiket",
+        description:
+          "Zero-dependency barcode and QR code generator for TypeScript, with SVG and PNG output.",
+        sections: [
+          ["Getting started", "/getting-started"],
+          ["Barcodes", "/barcodes"],
+          ["QR Code", "/qr-code"],
+          ["2D codes", "/2d-codes"],
+          ["Postal", "/postal"],
+          ["Rendering", "/rendering"],
+          ["API", "/api"],
+        ].map(([title, path]) => ({
+          title: title!,
+          collection: "docs",
+          where: { field: "path", operator: "LIKE", value: `${path}%` },
+        })),
+      },
+    }),
+    icon({ customCollections: [{ prefix: "etiket", dir: "app/assets/icons" }] }),
     fonts({ families: [{ name: "Inter", provider: "npm", weights: ["100 900"] }] }),
     seo({ sitemap: { sources: ["/_sitemap/docs"] }, linkChecker: { failOnError: true } }),
   ],
@@ -21,6 +44,7 @@ export default defineConfig(() => ({
   },
   app: {
     scripts: false,
+    speculationRules: { prefetch: "moderate" },
     head: {
       htmlAttrs: { lang: "en" },
       meta: [

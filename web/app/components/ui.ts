@@ -1,5 +1,5 @@
+import { Icon } from "@hamur/icon/html"
 import { escapeHtml } from "../lib/html.ts"
-import { ICONS } from "../lib/icons.ts"
 
 export type Option = readonly [value: string, label: string]
 export interface OptionGroup {
@@ -24,7 +24,7 @@ const field = (half: boolean | undefined, body: string): string =>
 const item = ([value, label]: Option): string => `<hamur-select-item
   class="relative block cursor-default rounded-md py-1.5 pr-3 pl-8 text-sm outline-none select-none data-highlighted:bg-band"
   value="${escapeHtml(value)}"
-><hamur-select-item-indicator class="absolute top-2 left-2.5 text-brand">${ICONS.check}</hamur-select-item-indicator><hamur-select-item-text>${escapeHtml(label)}</hamur-select-item-text></hamur-select-item>`
+><hamur-select-item-indicator class="absolute top-2 left-2.5 text-brand">${Icon({ name: "etiket:check", size: 14 })}</hamur-select-item-indicator><hamur-select-item-text>${escapeHtml(label)}</hamur-select-item-text></hamur-select-item>`
 
 export function Select(
   props: FieldProps & { options: readonly Option[] | readonly OptionGroup[] },
@@ -50,7 +50,7 @@ export function Select(
   <hamur-select-label class="${LABEL}">${escapeHtml(label)}</hamur-select-label>
   <hamur-select-trigger><button type="button" class="control mt-1.5 flex cursor-pointer items-center justify-between gap-2 text-left">
     <hamur-select-value class="truncate" placeholder="${escapeHtml(current)}"></hamur-select-value>
-    <hamur-select-icon class="text-muted">${ICONS.chevron}</hamur-select-icon>
+    <hamur-select-icon class="text-muted">${Icon({ name: "etiket:chevron", size: 14 })}</hamur-select-icon>
   </button></hamur-select-trigger>
   <hamur-select-portal><hamur-select-positioner class="z-50" side-offset="4" align-item-with-trigger="false">
     <hamur-select-popup class="${POPUP} max-h-[min(24rem,var(--available-height))] min-w-[var(--anchor-width)] overflow-y-auto p-1">
@@ -166,7 +166,7 @@ export function Segments(props: {
 }
 
 export function Section(title: string, body: string, open = false): string {
-  return `<details class="group border-t border-line"${open ? " open" : ""}><summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-sm font-medium text-heading [&::-webkit-details-marker]:hidden">${escapeHtml(title)}<span class="text-muted transition-transform group-open:rotate-180">${ICONS.chevron}</span></summary><div class="grid grid-cols-2 gap-x-3 gap-y-4 pb-5">${body}</div></details>`
+  return `<details class="group border-t border-line"${open ? " open" : ""}><summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-sm font-medium text-heading [&::-webkit-details-marker]:hidden">${escapeHtml(title)}<span class="text-muted transition-transform group-open:rotate-180">${Icon({ name: "etiket:chevron", size: 14 })}</span></summary><div class="grid grid-cols-2 gap-x-3 gap-y-4 pb-5">${body}</div></details>`
 }
 
 /** Shows `body` while the control `id` has one of `values`; `current` is what it starts with. */
