@@ -40,7 +40,6 @@ export default defineConfig(() => ({
           provider: "npm",
           weights: ["100 900"],
           display: "optional",
-          preload: false,
         },
       ],
     }),
