@@ -1,9 +1,7 @@
 node_modules
-dist
-.data
-.nitro
-.cache
+.hamur
 .output
 .env
-.env.local
+.env.*
+!.env.example
 .vercel
