@@ -84,36 +84,35 @@ function randomizePad(padValue: number, position: number): number {
   return result <= 254 ? result : result - 254
 }
 
-// C40 character set values
-// Set 0 (basic): space=3, 0-9=4-13, A-Z=14-39
+function letterValue(offset: number, inBasicSet: boolean): { set: number; value: number } {
+  if (inBasicSet) return { set: 0, value: offset + 14 }
+  return { set: 3, value: offset + 1 }
+}
+
+// Shared C40 / Text character set lookup (Text mode swaps upper/lowercase between set 0 and shift 3)
+// Set 0 (basic): space=3, 0-9=4-13, A-Z (C40) or a-z (Text)=14-39
 // Set 1 (shift 1): control chars 0-31
 // Set 2 (shift 2): !"#$%&'()*+,-./:;<=>?@[\]^_
-// Set 3 (shift 3): `a-z{|}~DEL
-function c40Value(ch: number): { set: number; value: number } {
+// Set 3 (shift 3): `a-z{|}~DEL (C40) or `A-Z{|}~DEL (Text)
+function c40TextValue(ch: number, isTextMode: boolean): { set: number; value: number } {
   if (ch === 32) return { set: 0, value: 3 } // space
   if (ch >= 48 && ch <= 57) return { set: 0, value: ch - 48 + 4 } // 0-9
-  if (ch >= 65 && ch <= 90) return { set: 0, value: ch - 65 + 14 } // A-Z
+  if (ch >= 65 && ch <= 90) return letterValue(ch - 65, !isTextMode) // A-Z
+  if (ch >= 97 && ch <= 122) return letterValue(ch - 97, isTextMode) // a-z
   if (ch >= 0 && ch <= 31) return { set: 1, value: ch } // control
   if (ch >= 33 && ch <= 47) return { set: 2, value: ch - 33 } // !"#$%&'()*+,-./
   if (ch >= 58 && ch <= 64) return { set: 2, value: ch - 58 + 15 } // :;<=>?@
   if (ch >= 91 && ch <= 95) return { set: 2, value: ch - 91 + 22 } // [\]^_
-  if (ch >= 96 && ch <= 127) return { set: 3, value: ch - 96 } // `a-z{|}~
-  return { set: -1, value: 0 } // not C40 encodable
+  if (ch >= 96 && ch <= 127) return { set: 3, value: ch - 96 } // `{|}~DEL
+  return { set: -1, value: 0 } // not C40/Text encodable
 }
 
-// Text mode: same as C40 but swaps upper/lowercase
+function c40Value(ch: number): { set: number; value: number } {
+  return c40TextValue(ch, false)
+}
+
 function textValue(ch: number): { set: number; value: number } {
-  if (ch === 32) return { set: 0, value: 3 }
-  if (ch >= 48 && ch <= 57) return { set: 0, value: ch - 48 + 4 }
-  if (ch >= 97 && ch <= 122) return { set: 0, value: ch - 97 + 14 } // a-z in basic set
-  if (ch >= 0 && ch <= 31) return { set: 1, value: ch }
-  if (ch >= 33 && ch <= 47) return { set: 2, value: ch - 33 }
-  if (ch >= 58 && ch <= 64) return { set: 2, value: ch - 58 + 15 }
-  if (ch >= 91 && ch <= 95) return { set: 2, value: ch - 91 + 22 }
-  if (ch === 96) return { set: 3, value: 0 } // backtick
-  if (ch >= 65 && ch <= 90) return { set: 3, value: ch - 65 + 1 } // A-Z in shift 3
-  if (ch >= 123 && ch <= 127) return { set: 3, value: ch - 123 + 27 }
-  return { set: -1, value: 0 }
+  return c40TextValue(ch, true)
 }
 
 /**

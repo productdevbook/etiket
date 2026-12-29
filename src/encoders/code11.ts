@@ -38,17 +38,17 @@ for (let i = 0; i < CHARSET.length; i++) {
 }
 
 /**
- * Calculate check digit C
- * Weighted sum from right, weights cycle 1 through 10
- * Result mod 11; if 10, the check digit character is '-'
+ * Calculate a Code 11 modulo-11 check digit.
+ * Weighted sum from right, weights cycle 1 through `maxWeight`.
+ * Result mod 11; if 10, the check digit character is '-'.
  */
-function calculateCheckC(values: number[]): number {
+function calculateWeightedCheck(values: number[], maxWeight: number): number {
   let sum = 0
   let weight = 1
   for (let i = values.length - 1; i >= 0; i--) {
     sum += values[i]! * weight
     weight++
-    if (weight > 10) {
+    if (weight > maxWeight) {
       weight = 1
     }
   }
@@ -56,21 +56,17 @@ function calculateCheckC(values: number[]): number {
 }
 
 /**
- * Calculate check digit K
- * Weighted sum from right (including C digit), weights cycle 1 through 9
- * Result mod 11; if 10, the check digit character is '-'
+ * Calculate check digit C (weights cycle 1 through 10).
+ */
+function calculateCheckC(values: number[]): number {
+  return calculateWeightedCheck(values, 10)
+}
+
+/**
+ * Calculate check digit K (weights cycle 1 through 9, including C digit).
  */
 function calculateCheckK(values: number[]): number {
-  let sum = 0
-  let weight = 1
-  for (let i = values.length - 1; i >= 0; i--) {
-    sum += values[i]! * weight
-    weight++
-    if (weight > 9) {
-      weight = 1
-    }
-  }
-  return sum % 11
+  return calculateWeightedCheck(values, 9)
 }
 
 /**
